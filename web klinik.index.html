@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Online Klinik Sehat</title>
+    <!-- Menggunakan Tailwind CSS untuk desain cepat & modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-600 p-4 text-white shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">🏥 Klinik Sehat Sejahtera</h1>
+            <span class="text-sm bg-blue-700 px-3 py-1 rounded-full">Pendaftaran Online</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto max-w-lg mt-10 p-6 bg-white rounded-xl shadow-lg border border-gray-100 mb-10">
+        <h2 class="text-2xl font-bold text-gray-800 text-center mb-2">Formulir Pendaftaran</h2>
+        <p class="text-gray-500 text-center text-sm mb-6">Silakan isi data diri Anda dengan benar untuk memesan nomor antrean.</p>
+
+        <form id="formPendaftaran" class="space-y-4">
+            <!-- Nama Lengkap -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap Pasien</label>
+                <input type="text" id="nama" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Contoh: Budi Santoso">
+            </div>
+
+            <!-- Nomor HP / WhatsApp -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Nomor WhatsApp (Aktif)</label>
+                <input type="tel" id="nohp" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Contoh: 08123456789">
+            </div>
+
+            <!-- Tanggal Kunjungan -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Tanggal Kunjungan</label>
+                <input type="date" id="tanggal" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+
+            <!-- Pilih Poli -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Pilih Layanan / Poli</label>
+                <select id="poli" required class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <option value="">-- Pilih Poli --</option>
+                    <option value="Poli Umum">Poli Umum</option>
+                    <option value="Poli Gigi">Poli Gigi</option>
+                    <option value="Poli Anak">Poli Anak</option>
+                    <option value="Poli Ibu & Anak (KIA)">Poli KIA</option>
+                </select>
+            </div>
+
+            <!-- Keluhan Singkat -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">Keluhan Singkat (Opsional)</label>
+                <textarea id="keluhan" rows="3" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Ceritakan sedikit keluhan Anda..."></textarea>
+            </div>
+
+            <!-- Tombol Submit -->
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-lg transition duration-200 shadow-md">
+                Daftar Sekarang
+            </button>
+        </form>
+
+        <!-- Notifikasi Sukses (Tersembunyi secara default) -->
+        <div id="notifikasi" class="hidden mt-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg text-center">
+            <p class="font-bold">🎉 Pendaftaran Berhasil!</p>
+            <p class="text-sm mt-1">Nomor antrean Anda telah dicatat. Silakan datang sesuai jadwal.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript untuk handling form -->
+    <script>
+        document.getElementById('formPendaftaran').addEventListener('submit', function(e) {
+            e.preventDefault(); // Mencegah reload halaman
+            
+            // Mengambil data dari form
+            const nama = document.getElementById('nama').value;
+            const nohp = document.getElementById('nohp').value;
+            const tanggal = document.getElementById('tanggal').value;
+            const poli = document.getElementById('poli').value;
+
+            // Di sini Anda nanti bisa menyambungkannya ke Database/Backend.
+            // Untuk sementara, kita tampilkan notifikasi sukses di layar.
+            
+            document.getElementById('notifikasi').classList.remove('hidden');
+            document.getElementById('formPendaftaran').reset(); // Reset form
+            
+            // Scroll otomatis ke notifikasi sukses
+            document.getElementById('notifikasi').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
